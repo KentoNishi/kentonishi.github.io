@@ -770,8 +770,8 @@ const rawSections: DetailSection[] = [
 				badges: [
 				],
 				audio: {
-					src: '/music/november-2026.mp3',
-					type: 'audio/mpeg',
+					src: '/music/november-2026.wav',
+					type: 'audio/wav',
 					duration: '1:35',
 					date: 'Nov. 2026',
 					status: 'demo'
