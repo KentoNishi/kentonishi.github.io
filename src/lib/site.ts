@@ -772,7 +772,7 @@ const rawSections: DetailSection[] = [
 				audio: {
 					src: '/music/november-2026.mp3',
 					type: 'audio/mp3',
-					duration: '1:58',
+					duration: '2:00',
 					date: 'Nov. 2026',
 					status: 'demo'
 				}
