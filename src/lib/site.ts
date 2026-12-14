@@ -151,7 +151,7 @@ const rawSections: DetailSection[] = [
 				title:
 					'Governing AI Research Through Peer Review: A Mixed-Methods Study of the Longitudinal Effects of Ethics Flags Across Resubmissions',
 				subtitle: 'Kento Nishi, Alec Laprevotte, Isaiah Bullock, Mfoniso Andrew',
-				meta: 'Preprint 2026, as first author.',
+				meta: 'NeurIPS 2026 AI-Native Academia Workshop, as first author.',
 				highlightPaper: true,
 				bullets: [
 					'We follow rejected and withdrawn ICLR submissions with ethics flags into later resubmissions, finding that in 83% of 446 cases, authors leave concerns unaddressed or revise the paper without changing the implicated methods or procedures.'
