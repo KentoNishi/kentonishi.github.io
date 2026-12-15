@@ -53,6 +53,7 @@ export type DetailItem = {
 		status?: 'demo' | 'draft' | 'complete';
 	};
 	highlightPaper?: boolean;
+	photo?: ImageAsset & { position?: string };
 	highlightMusic?: boolean;
 	highlightMetaParts?: string[];
 	inlineDescription?: boolean;
@@ -140,7 +141,7 @@ const rawSections: DetailSection[] = [
 				meta: 'Preprint 2026, as first author.',
 				highlightPaper: true,
 				bullets: [
-					'We analyze spurious speech during user silence in full-duplex speech LLMs Moshi and PersonaPlex, and use a causal test of whether the model is responding to user speech to suppress these onsets while preserving genuine responses.'
+					'We find that Moshi and PersonaPlex speak when they are not supposed to, analyze why, and fix it.'
 				],
 				links: [
 					{ label: 'arXiv', href: 'https://arxiv.org/abs/2609.13445' },
@@ -152,9 +153,14 @@ const rawSections: DetailSection[] = [
 					'Governing AI Research Through Peer Review: A Mixed-Methods Study of the Longitudinal Effects of Ethics Flags Across Resubmissions',
 				subtitle: 'Kento Nishi, Alec Laprevotte, Isaiah Bullock, Mfoniso Andrew',
 				meta: 'NeurIPS 2026 AI-Native Academia Workshop, as first author.',
+				photo: {
+					src: '/assets/poster-ethics.webp',
+					alt: 'Isaiah Bullock beside our ethics poster',
+					position: '66%'
+				},
 				highlightPaper: true,
 				bullets: [
-					'We follow rejected and withdrawn ICLR submissions with ethics flags into later resubmissions, finding that in 83% of 446 cases, authors leave concerns unaddressed or revise the paper without changing the implicated methods or procedures.'
+					'We find that authors respond to ethics flags by changing their writing more than they change their research practices.'
 				],
 				links: [{ label: 'arXiv', href: 'https://arxiv.org/abs/2609.10740' }]
 			},
@@ -163,9 +169,13 @@ const rawSections: DetailSection[] = [
 				subtitle:
 					'Kento Nishi, Raphael Tang, Karun Kumar, Core Francisco Park, Hidenori Tanaka',
 				meta: 'NeurIPS 2026, as first author.',
+				photo: {
+					src: '/assets/poster-neurips.jpg',
+					alt: 'Kento Nishi presenting physical misgeneralization at NeurIPS 2026'
+				},
 				highlightPaper: true,
 				bullets: [
-					'We show that generative sequence models can produce individually plausible physical trajectories while shifting aggregate quantities such as distance or energy, and use a data deviation kernel to predict and reduce this drift.'
+					'We caution that errors inherent to model architectures can create systematic biases in the distributions of physical quantities.'
 				],
 				links: [
 					{ label: 'arXiv', href: 'https://arxiv.org/abs/2605.20299' },
@@ -182,7 +192,7 @@ const rawSections: DetailSection[] = [
 				subtitle: 'Richard Yuxuan Zhu, Kento Nishi',
 				meta: 'ICML 2026 SPIGM Workshop, as co-author.',
 				bullets: [
-					'We train biological sequence models with a curriculum that gradually expands from nearby evolutionary neighbors to more distant homologs, improving protein variant-effect prediction and RNA sequence generation.'
+					'We improve biological sequence modeling by training on progressively more distant evolutionary relatives.'
 				],
 				links: [
 					{ label: 'OpenReview', href: 'https://openreview.net/forum?id=8lPvrul1rs' },
@@ -196,7 +206,7 @@ const rawSections: DetailSection[] = [
 					'Kento Nishi, Raphael Tang, Karun Kumar, Core Francisco Park, Hidenori Tanaka',
 				meta: 'ICLR 2026 Sci4DL Workshop, as first author.',
 				bullets: [
-					'We show that generated samples can fit the observed data distribution while violating the distribution of hidden controls such as speed, energy, or speaking rate.'
+					'We show that generative models can fit observational data while misrepresenting the underlying distribution of latent controls.'
 				],
 				links: [
 					{ label: 'OpenReview', href: 'https://openreview.net/forum?id=6KoqLz01hc' },
@@ -208,9 +218,13 @@ const rawSections: DetailSection[] = [
 				subtitle:
 					'Kento Nishi, Rahul Ramesh, Maya Okawa, Mikail Khona, Hidenori Tanaka, Ekdeep Singh Lubana',
 				meta: 'ICML 2025, as first author.',
+				photo: {
+					src: '/assets/poster-icml.webp',
+					alt: 'Two authors at the representation shattering poster at ICML 2025'
+				},
 				highlightPaper: true,
 				bullets: [
-					'We show that knowledge editing distorts entity representations beyond targeted facts, fracturing geometries that support factual recall and reasoning.'
+					'We show how editing one fact can shatter neatly organized representations, damaging factual recall and reasoning.'
 				],
 				links: [
 					{ label: 'Poster', href: 'https://icml.cc/virtual/2025/poster/46119' },
@@ -234,7 +248,7 @@ const rawSections: DetailSection[] = [
 					'Core Francisco Park, Andrew Lee, Ekdeep Singh Lubana, Yongyi Yang, Maya Okawa, Kento Nishi, Martin Wattenberg, Hidenori Tanaka',
 				meta: 'ICLR 2025, as co-author.',
 				bullets: [
-					'We show that a concept representation can mediate in-context learning; when a graph is specified by enough examples, model representations shift toward that graph rather than only pretrained semantic associations.'
+					'We show that language models can reorganize their internal representations in-context.'
 				],
 				links: [
 					{ label: 'Poster', href: 'https://iclr.cc/virtual/2025/poster/28292' },
@@ -256,7 +270,7 @@ const rawSections: DetailSection[] = [
 					'Core Francisco Park, Andrew Lee, Ekdeep Singh Lubana, Kento Nishi, Maya Okawa, Hidenori Tanaka',
 				meta: 'NeurIPS 2024 NeurReps Workshop, as co-author.',
 				bullets: [
-					'We find internal task representations during in-context learning on synthetic sequences from geometric graphs, including cases where model behavior follows context-specified structure over semantic priors.'
+					'We show how language models can represent conflicting pretrained and in-context semantics in separate dimensions.'
 				],
 				links: [
 					{ label: 'OpenReview', href: 'https://openreview.net/forum?id=hlOu6w1a8T' },
@@ -270,7 +284,7 @@ const rawSections: DetailSection[] = [
 					'Mikail Khona, Maya Okawa, Jan Hula, Rahul Ramesh, Kento Nishi, Robert Dick, Ekdeep Singh Lubana, Hidenori Tanaka',
 				meta: 'ICML 2024, as co-author.',
 				bullets: [
-					'We use a synthetic graph-navigation task to measure stepwise inference, covering the reasoning gap, sampling-temperature tradeoff, simplicity bias, compositional generalization, and in-context primacy.'
+					'We use graph navigation to explain when and why step-by-step reasoning helps transformers.'
 				],
 				links: [
 					{ label: 'Poster', href: 'https://icml.cc/virtual/2024/poster/34846' },
@@ -289,7 +303,7 @@ const rawSections: DetailSection[] = [
 					'Mikail Khona, Maya Okawa, Rahul Ramesh, Kento Nishi, Robert P. Dick, Ekdeep Singh Lubana, Hidenori Tanaka',
 				meta: 'NeurIPS 2023 R0-FoMo Workshop, as co-author.',
 				bullets: [
-					'In directed acyclic graph navigation, we find better route generation when step-by-step paths expose hierarchical subpaths seen during pretraining; generated routes are further biased by in-context examples.'
+					'We study how transformers compose previously learned subpaths to navigate unfamiliar routes.'
 				],
 				links: [
 					{ label: 'OpenReview', href: 'https://openreview.net/forum?id=RSGmZ7HZaA' },
@@ -300,9 +314,13 @@ const rawSections: DetailSection[] = [
 				title: 'Joint-Task Regularization for Partially Labeled Multi-Task Learning',
 				subtitle: 'Kento Nishi, Junsik Kim, Wanhua Li, Hanspeter Pfister',
 				meta: 'CVPR 2024, as first author.',
+				photo: {
+					src: '/assets/poster-cvpr.webp',
+					alt: 'Three authors at the joint-task regularization poster at CVPR 2024'
+				},
 				highlightPaper: true,
 				bullets: [
-					'We regularize dense prediction outputs in a shared task space, improving partially labeled multi-task learning while scaling linearly with task count.'
+					'We train multi-task models despite missing task labels using an auxiliary objective.'
 				],
 				links: [
 					{ label: 'Poster', href: 'https://cvpr.thecvf.com/virtual/2024/poster/29723' },
@@ -325,7 +343,7 @@ const rawSections: DetailSection[] = [
 				meta: 'CVPR 2021, as first author.',
 				highlightPaper: true,
 				bullets: [
-					'We separate augmentation strategies for loss modeling and model learning, improving robustness to noisy labels, including a large gain on CIFAR-10 with 90% symmetric noise.'
+					'We improve learning with poor-quality labels by using different data augmentations for detecting label noise and for backpropagation.'
 				],
 				links: [
 					{
@@ -355,7 +373,7 @@ const rawSections: DetailSection[] = [
 				subtitle: 'Kento Nishi, Yi Ding, Alex Rich, Tobias Höllerer',
 				meta: 'AAAI 2021 Student Abstract Track, as first author.',
 				bullets: [
-					'We combine data augmentation with semi-supervised learning to improve noisy-label robustness on CIFAR-10 and CIFAR-100 variants.'
+					'We combine data augmentation and semi-supervised learning to train image classifiers with poor-quality labels.'
 				],
 				links: [
 					{ label: 'AAAI', href: 'https://ojs.aaai.org/index.php/AAAI/article/view/17924' },
@@ -824,16 +842,16 @@ const rawSections: DetailSection[] = [
 			// 		status: 'complete'
 			// 	}
 			// },
-			// {
-			// 	title: 'New Beginning',
-			// 	audio: {
-			// 		src: '/music/new-beginning.mp3',
-			// 		type: 'audio/mpeg',
-			// 		duration: '3:53',
-			// 		date: 'Sept. 2022',
-			// 		status: 'complete'
-			// 	}
-			// },
+			{
+				title: 'New Beginning',
+				audio: {
+					src: '/music/new-beginning.mp3',
+					type: 'audio/mpeg',
+					duration: '3:53',
+					date: 'Sept. 2022',
+					status: 'complete'
+				}
+			},
 			{
 				title: 'HyperChat Trailer Theme',
 				badges: [

@@ -39,6 +39,16 @@
 			<div class="paper-heading">
 				<h3>{item.title}</h3>
 
+				{#if item.photo}
+					<div class="paper-photo">
+						<img
+							src={localAsset(item.photo.src)}
+							alt={item.photo.alt}
+							style:object-position={item.photo.position}
+						/>
+					</div>
+				{/if}
+
 				{#if item.subtitle}
 					<p class="paper-authors" aria-label={item.subtitle}>
 						{#each authors(item.subtitle) as author}
