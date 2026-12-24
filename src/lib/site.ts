@@ -784,14 +784,14 @@ const rawSections: DetailSection[] = [
 		title: 'My Music',
 		items: [
 			{
-				title: 'November 2026 Draft',
+				title: 'December 2026 Draft',
 				badges: [
 				],
 				audio: {
-					src: '/music/november-2026.mp3',
+					src: '/music/december-2026.mp3',
 					type: 'audio/mp3',
 					duration: '2:00',
-					date: 'Nov. 2026',
+					date: 'Dec. 2026',
 					status: 'demo'
 				}
 			},
